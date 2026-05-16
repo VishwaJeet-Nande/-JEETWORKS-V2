@@ -29,7 +29,53 @@ export default function AboutSection() {
       id="about"
       className="relative py-32 px-8 md:px-12 overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-20 items-center">
+      {/* AMBIENT BACKGROUND */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden">
+
+        <motion.div
+          animate={{
+            scale: [1, 1.2, 1],
+            opacity: [0.15, 0.3, 0.15],
+          }}
+          transition={{
+            duration: 10,
+            repeat: Infinity,
+          }}
+          className="absolute top-0 left-0 w-[500px] h-[500px] rounded-full blur-[140px]"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(168,85,247,0.25), transparent)',
+          }}
+        />
+
+        <motion.div
+          animate={{
+            scale: [1, 1.15, 1],
+            opacity: [0.1, 0.25, 0.1],
+          }}
+          transition={{
+            duration: 12,
+            repeat: Infinity,
+          }}
+          className="absolute bottom-0 right-0 w-[500px] h-[500px] rounded-full blur-[140px]"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(34,211,238,0.2), transparent)',
+          }}
+        />
+
+        {/* SCANLINES */}
+        <div
+          className="absolute inset-0 opacity-[0.04]"
+          style={{
+            backgroundImage:
+              'linear-gradient(to bottom, transparent 50%, rgba(255,255,255,0.08) 50%)',
+            backgroundSize: '100% 4px',
+          }}
+        />
+      </div>
+
+      <div className="relative max-w-7xl mx-auto grid lg:grid-cols-2 gap-24 items-center z-10">
 
         {/* LEFT */}
         <motion.div
@@ -39,7 +85,7 @@ export default function AboutSection() {
           viewport={{ once: true }}
         >
           <p className="font-mono text-purple-400 tracking-[0.3em] uppercase text-xs mb-6">
-            About The Founder
+            Founder Intelligence
           </p>
 
           <h2
@@ -58,7 +104,7 @@ export default function AboutSection() {
             Futures
           </h2>
 
-          <div className="space-y-6 text-white/70 text-lg leading-relaxed">
+          <div className="space-y-6 text-white/72 text-lg leading-relaxed">
 
             <p>
               I’m Vishwajeet Nande — founder of Inovexia Technologies,
@@ -80,7 +126,7 @@ export default function AboutSection() {
           </div>
 
           {/* TECH STACK */}
-          <div className="flex flex-wrap gap-3 mt-10">
+          <div className="flex flex-wrap gap-3 mt-12 mb-12">
             {TECH.map((tech, index) => (
               <motion.div
                 key={index}
@@ -95,6 +141,36 @@ export default function AboutSection() {
                 {tech}
               </motion.div>
             ))}
+          </div>
+
+          {/* FOUNDER PHILOSOPHY */}
+          <div
+            className="rounded-[2rem] p-7 border border-purple-500/20 overflow-hidden relative"
+            style={{
+              background:
+                'linear-gradient(180deg, rgba(18,18,30,0.96), rgba(6,6,12,0.98))',
+              boxShadow: '0 0 50px rgba(168,85,247,0.08)',
+            }}
+          >
+            <div
+              className="absolute inset-0 opacity-[0.04]"
+              style={{
+                backgroundImage:
+                  'linear-gradient(to bottom, transparent 50%, rgba(255,255,255,0.08) 50%)',
+                backgroundSize: '100% 4px',
+              }}
+            />
+
+            <div className="relative z-10">
+              <p className="text-cyan-300 text-[10px] font-mono tracking-[0.35em] uppercase mb-5">
+                Founder Philosophy
+              </p>
+
+              <p className="text-white/80 text-xl leading-relaxed italic">
+                “Technology should not just function — it should feel intelligent,
+                immersive, and transformative.”
+              </p>
+            </div>
           </div>
         </motion.div>
 
@@ -112,32 +188,47 @@ export default function AboutSection() {
             className="relative rounded-[2rem] overflow-hidden"
             style={{
               background:
-                'linear-gradient(180deg, rgba(20,20,35,0.95), rgba(5,5,10,0.95))',
-              border: '1px solid rgba(168,85,247,0.18)',
-              backdropFilter: 'blur(12px)',
-              boxShadow: '0 0 60px rgba(168,85,247,0.15)',
+                'linear-gradient(180deg, rgba(15,15,28,0.98), rgba(4,4,10,0.98))',
+              border: '1px solid rgba(168,85,247,0.22)',
+              backdropFilter: 'blur(18px)',
+              boxShadow: '0 0 100px rgba(168,85,247,0.16)',
             }}
           >
             <div className="absolute inset-0 bg-gradient-to-br from-purple-500/10 to-transparent" />
+            <div
+              className="absolute inset-0 opacity-[0.04]"
+              style={{
+                backgroundImage:
+                  'linear-gradient(to bottom, transparent 50%, rgba(255,255,255,0.08) 50%)',
+                backgroundSize: '100% 4px',
+              }}
+            />
 
             <div className="relative p-6">
 
-              <div className="relative h-[520px] rounded-3xl overflow-hidden">
+              <div className="relative h-[560px] rounded-[2rem] overflow-hidden border border-white/5">
                 <Image
                   src="/images/sidepose.jpg"
                   alt="Vishwajeet"
                   fill
-                  className="object-cover object-center"
+                  className="object-cover object-center scale-105 hover:scale-110 transition duration-700"
+                />
+                <div
+                  className="absolute inset-0"
+                  style={{
+                    background:
+                      'linear-gradient(to top, rgba(5,5,10,0.95), rgba(5,5,10,0.15), transparent)',
+                  }}
                 />
               </div>
 
               <div className="mt-6">
-                <h3 className="text-2xl font-bold text-white">
+                <h3 className="text-3xl font-black text-white tracking-tight">
                   Vishwajeet Nande
                 </h3>
 
                 <p className="text-purple-300 font-mono text-sm tracking-[0.2em] mt-2">
-                  FOUNDER • AI SYSTEMS ARCHITECT
+                  FOUNDER • INTELLIGENCE ARCHITECT
                 </p>
               </div>
             </div>
@@ -150,19 +241,19 @@ export default function AboutSection() {
               <motion.div
                 key={index}
                 whileHover={{ y: -6 }}
-                className="rounded-2xl p-6"
+                className="rounded-[1.8rem] p-7 overflow-hidden relative"
                 style={{
                   background:
-                    'linear-gradient(180deg, rgba(20,20,35,0.95), rgba(5,5,10,0.95))',
-                  border: '1px solid rgba(168,85,247,0.15)',
-                  boxShadow: '0 0 30px rgba(168,85,247,0.08)',
+                    'linear-gradient(180deg, rgba(18,18,30,0.96), rgba(5,5,10,0.98))',
+                  border: '1px solid rgba(168,85,247,0.18)',
+                  boxShadow: '0 0 50px rgba(168,85,247,0.1)',
                 }}
               >
-                <h4 className="text-3xl font-black text-white mb-2">
+                <h4 className="text-4xl font-black text-white mb-3 tracking-tight">
                   {stat.value}
                 </h4>
 
-                <p className="text-white/50 text-sm uppercase tracking-[0.2em]">
+                <p className="text-cyan-300/80 text-[11px] uppercase tracking-[0.3em] font-mono">
                   {stat.label}
                 </p>
               </motion.div>
