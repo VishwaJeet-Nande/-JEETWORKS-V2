@@ -3,7 +3,7 @@
 import { motion } from 'framer-motion'
 import AetherCore from './AetherCore'
 import VoiceWave from './VoiceWave'
-
+import NeuralParticles from './NeuralParticles'
 interface AetherOrbProps {
   isSpeaking: boolean
   isListening: boolean
@@ -76,6 +76,9 @@ export default function AetherOrb({
             ? '#a855f7'
             : '#ffffff'
         }
+      />
+      <NeuralParticles
+        active={isSpeaking || isProcessing}
       />
 
       {/* CORE */}

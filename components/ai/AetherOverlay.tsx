@@ -31,8 +31,8 @@ export default function AetherOverlay() {
 
 const utterance = new SpeechSynthesisUtterance(text)
 
-utterance.rate = 1.02
-utterance.pitch = 1.08
+utterance.rate = 1
+utterance.pitch = 1.02
 utterance.volume = 1
 
 const voices = synth.getVoices()
@@ -46,19 +46,22 @@ console.log(
 
 const preferred =
   voices.find((v) =>
+    v.name.includes('Microsoft Aria')
+  ) ||
+  voices.find((v) =>
+    v.name.includes('Microsoft Jenny')
+  ) ||
+  voices.find((v) =>
+    v.name.includes('Microsoft Sonia')
+  ) ||
+  voices.find((v) =>
     v.name.toLowerCase().includes('zira')
   ) ||
   voices.find((v) =>
     v.name.toLowerCase().includes('samantha')
   ) ||
   voices.find((v) =>
-    v.name.toLowerCase().includes('google uk english female')
-  ) ||
-  voices.find((v) =>
     v.name.toLowerCase().includes('female')
-  ) ||
-  voices.find((v) =>
-    v.name.toLowerCase().includes('google')
   )
 
 if (preferred) {
