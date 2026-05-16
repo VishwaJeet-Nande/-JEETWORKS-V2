@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Mic, Sparkles, Volume2, X } from 'lucide-react'
 import { model } from '@/lib/gemini'
+import AetherOrb from './AetherOrb'
 
 export default function AetherOverlay() {
   const [open, setOpen] = useState(false)
@@ -401,85 +402,11 @@ const startListening = () => {
 
             {/* CENTER CORE */}
             <div className="absolute inset-0 flex items-center justify-center">
-
-              <motion.div
-                animate={{
-                  rotate: 360,
-                }}
-                transition={{
-                  duration: 40,
-                  repeat: Infinity,
-                  ease: 'linear',
-                }}
-                className="absolute w-[500px] h-[500px] rounded-full border border-purple-500/20"
+              <AetherOrb
+                isSpeaking={isSpeaking}
+                isListening={isListening}
+                isProcessing={isProcessing}
               />
-
-              <motion.div
-                animate={{
-                  rotate: -360,
-                }}
-                transition={{
-                  duration: 25,
-                  repeat: Infinity,
-                  ease: 'linear',
-                }}
-                className="absolute w-[380px] h-[380px] rounded-full border border-cyan-400/20"
-              />
-
-              <motion.div
-                animate={{
-                  scale: isSpeaking ? [1, 1.18, 1] : [1, 1.08, 1],
-                  opacity: isSpeaking ? [0.8, 1, 0.8] : [0.7, 1, 0.7],
-                }}
-                transition={{
-                  duration: 4,
-                  repeat: Infinity,
-                }}
-                className="w-56 h-56 rounded-full flex items-center justify-center relative"
-                style={{
-                  background:
-                    'radial-gradient(circle, rgba(168,85,247,0.95), rgba(91,33,182,0.2), transparent)',
-                  boxShadow:
-                    '0 0 120px rgba(168,85,247,0.65)',
-                }}
-              >
-                <div
-                  className="absolute inset-6 rounded-full"
-                  style={{
-                    border:
-                      '1px solid rgba(255,255,255,0.08)',
-                  }}
-                />
-
-              <motion.div
-                animate={{
-                  scale: isSpeaking ? [1, 1.28, 1] : [1, 1.15, 1],
-                  rotate: isSpeaking ? [0, 15, -15, 0] : [0, 8, -8, 0],
-                }}
-                transition={{
-                  duration: 4,
-                  repeat: Infinity,
-                }}
-              >
-                <div className="relative">
-                  <Sparkles className="w-16 h-16 text-white" />
-
-                  {(isSpeaking || isListening) && (
-                    <motion.div
-                      animate={{
-                        scale: [1, 1.8],
-                        opacity: [0.7, 0],
-                      }}
-                      transition={{
-                        duration: 1.4,
-                        repeat: Infinity,
-                      }}
-                      className="absolute inset-0 rounded-full border border-cyan-300"
-                    />
-                  )}
-                </div>
-              </motion.div>
-              </motion.div>
             </div>
 
             {/* TITLE */}
