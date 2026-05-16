@@ -144,7 +144,7 @@ export default function ProjectsSection() {
         </motion.div>
 
         {/* Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-10">
 
           {PROJECTS.map((project, index) => (
             <motion.div
@@ -157,55 +157,113 @@ export default function ProjectsSection() {
                 y: -10,
                 scale: 1.02,
               }}
-              className="group relative rounded-3xl overflow-hidden"
+              className="group relative rounded-[2rem] overflow-hidden transition-all duration-500"
               style={{
                 background:
-                  'linear-gradient(180deg, rgba(20,20,35,0.95), rgba(5,5,10,0.95))',
-                border: '1px solid rgba(168,85,247,0.18)',
-                backdropFilter: 'blur(12px)',
-                boxShadow: '0 0 40px rgba(168,85,247,0.08)',
+                  'linear-gradient(180deg, rgba(10,10,18,0.98), rgba(3,3,8,0.98))',
+                border: '1px solid rgba(168,85,247,0.22)',
+                backdropFilter: 'blur(18px)',
+                boxShadow: '0 0 80px rgba(168,85,247,0.12)',
               }}
             >
-              {/* Glow */}
-              <div
-                className="absolute inset-0 opacity-0 group-hover:opacity-100 transition duration-500"
-                style={{
-                  background:
-                    'radial-gradient(circle at top, rgba(168,85,247,0.18), transparent 70%)',
-                }}
-              />
+              {/* AMBIENT SYSTEM */}
+              <div className="absolute inset-0 overflow-hidden pointer-events-none">
 
-              <div className="relative p-8 flex flex-col h-full">
-
-                {/* Short badge */}
-                <div
-                  className="w-16 h-16 rounded-2xl flex items-center justify-center text-2xl font-bold mb-8"
+                <motion.div
+                  animate={{
+                    scale: [1, 1.2, 1],
+                    opacity: [0.18, 0.35, 0.18],
+                  }}
+                  transition={{
+                    duration: 8,
+                    repeat: Infinity,
+                  }}
+                  className="absolute -top-20 -right-20 w-[220px] h-[220px] rounded-full blur-[90px]"
                   style={{
                     background:
-                      'linear-gradient(135deg,#a855f7,#7c3aed)',
-                    color: '#fff',
-                    boxShadow: '0 0 30px rgba(168,85,247,0.4)',
+                      'radial-gradient(circle, rgba(168,85,247,0.4), transparent)',
                   }}
-                >
-                  {project.short}
+                />
+
+                <div
+                  className="absolute inset-0 opacity-[0.05]"
+                  style={{
+                    backgroundImage:
+                      'linear-gradient(to bottom, transparent 50%, rgba(255,255,255,0.08) 50%)',
+                    backgroundSize: '100% 4px',
+                  }}
+                />
+              </div>
+
+              <div className="relative p-9 flex flex-col h-full min-h-[520px]">
+
+                {/* PROJECT IMAGE */}
+                <div className="relative h-[220px] rounded-[1.5rem] overflow-hidden mb-8 border border-white/5">
+
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className="w-full h-full object-cover scale-105 group-hover:scale-110 transition duration-700"
+                  />
+
+                  <div
+                    className="absolute inset-0"
+                    style={{
+                      background:
+                        'linear-gradient(to top, rgba(5,5,10,0.98), rgba(5,5,10,0.15), transparent)',
+                    }}
+                  />
+
+                  <div className="absolute top-5 left-5 px-4 py-2 rounded-full bg-cyan-400/10 border border-cyan-400/20 backdrop-blur-xl shadow-[0_0_25px_rgba(34,211,238,0.25)]">
+                    <p className="text-[10px] text-cyan-300 font-mono tracking-[0.3em] uppercase">
+                      AI SYSTEM
+                    </p>
+                  </div>
                 </div>
 
                 {/* Title */}
-                <h3 className="text-2xl font-bold text-white mb-4">
+                <h3 className="text-3xl font-black text-white mb-5 tracking-tight leading-tight">
                   {project.title}
                 </h3>
 
                 {/* Description */}
-                <p className="text-white/60 leading-relaxed mb-8">
+                <p className="text-white/70 leading-relaxed mb-8 text-[15px]">
                   {project.desc}
                 </p>
 
+                {/* SYSTEM METRICS */}
+                <div className="grid grid-cols-2 gap-3 mb-8">
+
+                  {[
+                    ['STATUS', 'ONLINE'],
+                    ['LATENCY', '0.2s'],
+                    ['AI LOAD', '98%'],
+                    ['MODE', 'ACTIVE'],
+                  ].map(([label, value]) => (
+                    <div
+                      key={label}
+                      className="rounded-2xl p-4 border border-white/10"
+                      style={{
+                        background: 'rgba(255,255,255,0.03)',
+                      }}
+                    >
+                      <p className="text-[9px] text-cyan-300 font-mono tracking-[0.25em] mb-2">
+                        {label}
+                      </p>
+
+                      <h4 className="text-white text-sm font-bold">
+                        {value}
+                      </h4>
+                    </div>
+                  ))}
+                </div>
+
                 {/* Tech stack */}
-                <div className="flex flex-wrap gap-2 mt-auto mb-8">
+                <div className="flex flex-wrap gap-3 mt-auto mb-8">
                   {project.tech.map((tech, i) => (
                     <span
                       key={i}
-                      className="px-3 py-1 rounded-full text-xs font-mono"
+                      className="px-4 py-2 rounded-full text-xs font-mono transition duration-300 hover:scale-105"
                       style={{
                         background: 'rgba(168,85,247,0.12)',
                         border: '1px solid rgba(168,85,247,0.2)',
@@ -220,12 +278,13 @@ export default function ProjectsSection() {
                 {/* Button */}
                 <button
                   onClick={() => setSelectedProject(project)}
-                  className="w-full py-3 rounded-xl font-mono tracking-[0.2em] uppercase text-xs transition hover:scale-[1.02]"
+                  className="w-full py-4 rounded-2xl font-mono tracking-[0.3em] uppercase text-xs transition duration-300 hover:scale-[1.02]"
                   style={{
                     background:
-                      'linear-gradient(135deg, rgba(168,85,247,0.18), rgba(124,58,237,0.1))',
-                    border: '1px solid rgba(168,85,247,0.25)',
-                    color: '#d8b4fe',
+                      'linear-gradient(135deg, rgba(124,58,237,0.95), rgba(168,85,247,0.9))',
+                    border: '1px solid rgba(168,85,247,0.3)',
+                    color: '#ffffff',
+                    boxShadow: '0 0 40px rgba(168,85,247,0.25)',
                   }}
                 >
                   View Project
