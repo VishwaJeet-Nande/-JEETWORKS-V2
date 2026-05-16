@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion'
 import AetherCore from './AetherCore'
+import VoiceWave from './VoiceWave'
 
 interface AetherOrbProps {
   isSpeaking: boolean
@@ -69,6 +70,16 @@ export default function AetherOrb({
         }}
         className="absolute w-[260px] h-[260px] rounded-full border border-purple-400/20"
       />
+    <VoiceWave
+      active={isSpeaking || isListening}
+      color={
+        isSpeaking
+          ? '#22d3ee'
+          : isListening
+          ? '#a855f7'
+          : '#ffffff'
+      }
+    />
 
       {/* CORE */}
       <motion.div
@@ -117,7 +128,7 @@ export default function AetherOrb({
           className="absolute w-36 h-36 rounded-full border border-white/10"
         />
         <AetherCore />
-        
+
         {/* CENTER */}
         <motion.div
           animate={{
