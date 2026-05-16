@@ -8,14 +8,15 @@
  * Loading screen gates the hero reveal with a cinematic transition.
  * ─────────────────────────────────────────────────────────────
  */
-
+import ProjectModal from '@/components/ui/ProjectModal'
 import { useState, useCallback } from 'react'
 import dynamic from 'next/dynamic'
 import { AnimatePresence, motion } from 'framer-motion'
 
 import LoadingScreen from '@/components/LoadingScreen'
 import HeroSection   from '@/components/sections/Hero/HeroSection'
-
+import ProjectsSection from '@/components/sections/Projects/ProjectsSection'
+import AboutSection from '@/components/sections/About/AboutSection'
 // Three.js scene — lazy, no SSR
 const NeuralNetworkScene = dynamic(
   () => import('@/components/three/scenes/NeuralNetworkScene'),
@@ -50,12 +51,15 @@ export default function HomePage() {
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           >
             <HeroSection />
+            <ProjectsSection />
+            <AboutSection />
             {/* Future sections go here:
             <AboutSection />
             <WorkSection />
             <SkillsSection />
             <TestimonialsSection />
             <ContactSection />
+            
             */}
           </motion.div>
         )}

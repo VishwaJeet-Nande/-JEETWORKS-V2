@@ -249,23 +249,35 @@ function PortraitCard() {
         {/* Avatar + info */}
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-4">
           <motion.div
-            className="rounded-full flex items-center justify-center text-5xl font-black select-none"
+            className="relative rounded-full overflow-hidden"
             style={{
-              width: 120, height: 120,
-              background: 'linear-gradient(135deg, rgba(168,85,247,0.3), rgba(34,211,238,0.2))',
-              border: '2px solid rgba(168,85,247,0.4)',
-              boxShadow: '0 0 40px rgba(168,85,247,0.4)',
-              color: 'rgba(230,210,255,0.95)',
-              letterSpacing: '-0.04em',
+              width: 280,
+              height: 280,
+              border: '2px solid rgba(168,85,247,0.45)',
+              boxShadow: '0 0 60px rgba(168,85,247,0.45)',
             }}
-            animate={{ boxShadow: [
-              '0 0 30px rgba(168,85,247,0.3)',
-              '0 0 55px rgba(168,85,247,0.6)',
-              '0 0 30px rgba(168,85,247,0.3)',
-            ]}}
-            transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
+            animate={{
+              boxShadow: [
+                '0 0 35px rgba(168,85,247,0.35)',
+                '0 0 75px rgba(168,85,247,0.65)',
+                '0 0 35px rgba(168,85,247,0.35)',
+              ],
+            }}
+            transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
           >
-            VN
+            <img
+              src="/images/hero.png"
+              alt="Vishwajeet Nande"
+              className="w-full h-full object-cover object-top scale-105 translate-y-2"
+            />
+
+            <div
+              className="absolute inset-0"
+              style={{
+                background:
+                  'linear-gradient(to top, rgba(0,0,0,0.45), rgba(168,85,247,0.08))',
+              }}
+            />
           </motion.div>
 
           <div className="text-center">
