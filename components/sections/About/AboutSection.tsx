@@ -172,6 +172,74 @@ export default function AboutSection() {
               </p>
             </div>
           </div>
+
+          {/* FOUNDER JOURNEY */}
+          <div className="mt-12">
+
+            <div className="mb-8">
+              <p className="text-cyan-300 text-[10px] font-mono tracking-[0.35em] uppercase mb-4">
+                Founder Journey
+              </p>
+
+              <h3 className="text-3xl md:text-4xl font-black text-white tracking-tight">
+                Building The Future
+                <br />
+                One System At A Time
+              </h3>
+            </div>
+
+            <div className="space-y-6">
+
+              {[
+                {
+                  year: '2024',
+                  title: 'Founded Inovexia Technologies',
+                  desc:
+                    'Started building futuristic AI ecosystems focused on intelligent digital transformation.',
+                },
+                {
+                  year: '2025',
+                  title: 'Built AI System Architectures',
+                  desc:
+                    'Designed platforms across governance, emergency response, AI memory systems, and education.',
+                },
+                {
+                  year: 'NEXT',
+                  title: 'Scaling Intelligent Infrastructure',
+                  desc:
+                    'Focused on creating cinematic AI experiences and scalable intelligent products for the future.',
+                },
+              ].map((item, index) => (
+                <motion.div
+                  key={index}
+                  whileHover={{ x: 8 }}
+                  className="relative rounded-[2rem] p-6 overflow-hidden"
+                  style={{
+                    background:
+                      'linear-gradient(180deg, rgba(18,18,30,0.96), rgba(5,5,10,0.98))',
+                    border: '1px solid rgba(168,85,247,0.18)',
+                    boxShadow: '0 0 40px rgba(168,85,247,0.08)',
+                  }}
+                >
+                  <div className="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-cyan-400 to-purple-500" />
+
+                  <div className="pl-4">
+                    <p className="text-cyan-300 text-[11px] font-mono tracking-[0.3em] uppercase mb-3">
+                      {item.year}
+                    </p>
+
+                    <h4 className="text-white text-2xl font-black mb-3 tracking-tight">
+                      {item.title}
+                    </h4>
+
+                    <p className="text-white/65 leading-relaxed text-[15px]">
+                      {item.desc}
+                    </p>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
         </motion.div>
 
         {/* RIGHT */}
@@ -230,6 +298,54 @@ export default function AboutSection() {
                 <p className="text-purple-300 font-mono text-sm tracking-[0.2em] mt-2">
                   FOUNDER • INTELLIGENCE ARCHITECT
                 </p>
+              </div>
+            </div>
+          </div>
+
+          {/* VISION SYSTEM PANEL */}
+          <div
+            className="relative rounded-[2rem] p-7 mb-8 overflow-hidden"
+            style={{
+              background:
+                'linear-gradient(180deg, rgba(18,18,30,0.96), rgba(5,5,10,0.98))',
+              border: '1px solid rgba(34,211,238,0.18)',
+              boxShadow: '0 0 50px rgba(34,211,238,0.08)',
+            }}
+          >
+            <div
+              className="absolute inset-0 opacity-[0.04]"
+              style={{
+                backgroundImage:
+                  'linear-gradient(to bottom, transparent 50%, rgba(255,255,255,0.08) 50%)',
+                backgroundSize: '100% 4px',
+              }}
+            />
+
+            <div className="relative z-10">
+              <p className="text-cyan-300 text-[10px] font-mono tracking-[0.35em] uppercase mb-5">
+                Vision Systems
+              </p>
+
+              <div className="grid grid-cols-2 gap-4">
+
+                {[
+                  'Artificial Intelligence',
+                  'Immersive Interfaces',
+                  'Scalable Architectures',
+                  'Future Infrastructure',
+                ].map((item, index) => (
+                  <div
+                    key={index}
+                    className="rounded-2xl p-4 border border-white/10"
+                    style={{
+                      background: 'rgba(255,255,255,0.03)',
+                    }}
+                  >
+                    <p className="text-white/75 text-sm leading-relaxed">
+                      {item}
+                    </p>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
