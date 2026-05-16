@@ -17,6 +17,8 @@ import LoadingScreen from '@/components/LoadingScreen'
 import HeroSection   from '@/components/sections/Hero/HeroSection'
 import ProjectsSection from '@/components/sections/Projects/ProjectsSection'
 import AboutSection from '@/components/sections/About/AboutSection'
+import AetherAssistant from '@/components/ai/AetherAssistant'
+import AetherOverlay from '@/components/ai/AetherOverlay'
 // Three.js scene — lazy, no SSR
 const NeuralNetworkScene = dynamic(
   () => import('@/components/three/scenes/NeuralNetworkScene'),
@@ -53,6 +55,7 @@ export default function HomePage() {
             <HeroSection />
             <ProjectsSection />
             <AboutSection />
+            <AetherOverlay />
             {/* Future sections go here:
             <AboutSection />
             <WorkSection />

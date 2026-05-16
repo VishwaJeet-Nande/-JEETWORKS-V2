@@ -314,8 +314,13 @@ export default function LoadingScreen({ onComplete, minDuration = 4800 }: Loadin
                 className="font-mono text-[10px] tracking-widest text-purple-400/40 hover:text-purple-400/80 transition-colors border border-purple-500/20 hover:border-purple-500/40 px-3 py-1.5 rounded-sm">
                 {soundOn ? '◈ AUDIO ON' : '◈ AUDIO OFF'}
               </button>
-              <span className="font-mono text-[10px] text-purple-400/30 tracking-wider tabular-nums">
-                {new Date().toLocaleTimeString('en-US', { hour12: false })}
+              <span
+                suppressHydrationWarning
+                className="font-mono text-[10px] text-purple-400/30 tracking-wider tabular-nums"
+              >
+                {typeof window !== 'undefined'
+                  ? new Date().toLocaleTimeString('en-US', { hour12: false })
+                  : '00:00:00'}
               </span>
             </div>
           </div>
