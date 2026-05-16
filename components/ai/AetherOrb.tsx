@@ -47,9 +47,7 @@ export default function AetherOrb({
 
       {/* ROTATING RING */}
       <motion.div
-        animate={{
-          rotate: 360,
-        }}
+        animate={{ rotate: 360 }}
         transition={{
           duration: 16,
           repeat: Infinity,
@@ -60,9 +58,7 @@ export default function AetherOrb({
 
       {/* INNER RING */}
       <motion.div
-        animate={{
-          rotate: -360,
-        }}
+        animate={{ rotate: -360 }}
         transition={{
           duration: 9,
           repeat: Infinity,
@@ -70,16 +66,17 @@ export default function AetherOrb({
         }}
         className="absolute w-[260px] h-[260px] rounded-full border border-purple-400/20"
       />
-    <VoiceWave
-      active={isSpeaking || isListening}
-      color={
-        isSpeaking
-          ? '#22d3ee'
-          : isListening
-          ? '#a855f7'
-          : '#ffffff'
-      }
-    />
+
+      <VoiceWave
+        active={isSpeaking || isListening}
+        color={
+          isSpeaking
+            ? '#22d3ee'
+            : isListening
+            ? '#a855f7'
+            : '#ffffff'
+        }
+      />
 
       {/* CORE */}
       <motion.div
@@ -114,12 +111,10 @@ export default function AetherOrb({
             : '0 0 120px rgba(168,85,247,0.65)',
         }}
       >
+        <AetherCore />
 
-        {/* AI CORE */}
         <motion.div
-          animate={{
-            rotate: 360,
-          }}
+          animate={{ rotate: 360 }}
           transition={{
             duration: 12,
             repeat: Infinity,
@@ -127,13 +122,9 @@ export default function AetherOrb({
           }}
           className="absolute w-36 h-36 rounded-full border border-white/10"
         />
-        <AetherCore />
 
-        {/* CENTER */}
         <motion.div
-          animate={{
-            opacity: [0.5, 1, 0.5],
-          }}
+          animate={{ opacity: [0.5, 1, 0.5] }}
           transition={{
             duration: 2,
             repeat: Infinity,
