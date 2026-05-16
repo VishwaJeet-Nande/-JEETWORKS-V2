@@ -1,6 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import AetherCore from './AetherCore'
 
 interface AetherOrbProps {
   isSpeaking: boolean
@@ -115,7 +116,8 @@ export default function AetherOrb({
           }}
           className="absolute w-36 h-36 rounded-full border border-white/10"
         />
-
+        <AetherCore />
+        
         {/* CENTER */}
         <motion.div
           animate={{
