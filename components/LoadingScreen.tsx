@@ -24,7 +24,12 @@ interface Particle {
 }
 
 // ── Boot sequence ─────────────────────────────────────────────
-const BOOT_LINES = [
+const BOOT_LINES: {
+  text: string
+  delay: number
+  color: string
+  bold?: boolean
+}[] = [
   { text: 'INOVEXIA OS v4.2.1 — KERNEL BOOT',        delay: 0,    color: 'rgba(107,114,128,0.8)' },
   { text: 'Initializing quantum processing units...', delay: 300,  color: 'rgba(107,114,128,0.7)' },
   { text: '▸ Neural core [████████████████] 100%',    delay: 680,  color: '#a855f7' },
@@ -34,7 +39,7 @@ const BOOT_LINES = [
   { text: '▸ Spatial mesh calibrated',                delay: 2060, color: 'rgba(107,114,128,0.7)' },
   { text: 'INITIALIZING INOVEXIA SYSTEMS...',         delay: 2500, color: '#c084fc', bold: true },
   { text: 'STATUS: ALL SYSTEMS OPERATIONAL',          delay: 3100, color: '#4ade80', bold: true },
-] as const
+]
 
 // ── Globe node positions & edges ──────────────────────────────
 const G_NODES: [number, number][] = [
