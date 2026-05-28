@@ -111,7 +111,7 @@ export default function AetherAssistant() {
             exit={{ opacity: 0, y: 40, scale: 0.95 }}
             transition={{
               duration: 0.35,
-              ease: [0.16, 1, 0.3, 1],
+              ease: 'easeOut',
             }}
             className="fixed bottom-32 right-8 z-[9999] w-[420px] max-w-[90vw] rounded-[2rem] overflow-hidden"
             style={{

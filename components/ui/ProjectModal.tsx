@@ -37,7 +37,7 @@ export default function ProjectModal({
             exit={{ opacity: 0, scale: 0.9, y: 40 }}
             transition={{
               duration: 0.4,
-              ease: [0.16, 1, 0.3, 1],
+              ease: 'easeOut',
             }}
             className="relative z-10 w-full max-w-6xl max-h-[90vh] overflow-y-auto rounded-[2rem]"
             style={{

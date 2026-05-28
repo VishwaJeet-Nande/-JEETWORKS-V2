@@ -52,9 +52,33 @@ const CONTAINER_VARIANTS = {
   show: { transition: { staggerChildren: 0.13, delayChildren: 0.4 } },
 }
 const ITEM_VARIANTS = {
-  hidden: { opacity: 0, y: 36, filter: 'blur(6px)' },
-  show:   { opacity: 1, y: 0,  filter: 'blur(0px)',
-    transition: { duration: 0.9, ease: [0.16, 1, 0.3, 1] } },
+
+  hidden: {
+
+    opacity: 0,
+
+    y: 36,
+
+    filter: 'blur(6px)',
+
+  },
+
+  show: {
+
+    opacity: 1,
+
+    y: 0,
+
+    filter: 'blur(0px)',
+
+    transition: {
+
+      duration: 0.9,
+
+    },
+
+  },
+
 }
 
 // ── Typewriter hook ───────────────────────────────────────────
@@ -356,7 +380,7 @@ function CTAButton({
       onClick={onClick}
       whileHover={{ y: -2, scale: 1.02 }}
       whileTap={{ scale: 0.97 }}
-      transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+      transition={{ duration: 0.3, ease: 'easeOut' }}
       className="relative overflow-hidden font-mono text-[10px] tracking-[0.2em] uppercase px-4 py-3.5 rounded transition-all duration-400"
       style={{
         background: isAI
@@ -395,7 +419,7 @@ function HeroNav() {
     <motion.nav
       initial={{ opacity: 0, y: -20 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+      transition={{ duration: 0.8, delay: 0.2, ease: 'easeOut' }}
       className="absolute top-0 left-0 right-0 z-20 flex items-center justify-between px-8 md:px-12 py-6"
       style={{ borderBottom: '1px solid rgba(168,85,247,0.07)' }}
     >
@@ -581,7 +605,7 @@ export default function HeroSection() {
           className="hidden md:flex items-center justify-center relative"
           initial={{ opacity: 0, x: 40, filter: 'blur(12px)' }}
           animate={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
-          transition={{ duration: 1.2, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 1.2, delay: 0.6, ease: 'easeOut' }}
         >
           <PortraitCard />
         </motion.div>

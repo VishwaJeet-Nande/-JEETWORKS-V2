@@ -125,7 +125,7 @@ function HolographicGlobe({ visible }: { visible: boolean }) {
         <motion.div
           initial={{ opacity: 0, scale: 0.3, filter: 'blur(24px)' }}
           animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
-          transition={{ duration: 1.8, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 1.8, ease: 'easeOut' }}
           className="absolute inset-0 flex items-center justify-center pointer-events-none"
           style={{ top: '-8%' }}
         >
@@ -337,7 +337,7 @@ export default function LoadingScreen({ onComplete, minDuration = 4800 }: Loadin
               {showVoice && (
                 <motion.div
                   initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+                  transition={{ duration: 0.8, ease: 'easeOut' }}
                   className="absolute bottom-8 left-1/2 -translate-x-1/2 text-center z-20 whitespace-nowrap"
                 >
                   <div className="flex items-center justify-center gap-1.5 mb-3">
