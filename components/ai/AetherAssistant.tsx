@@ -102,6 +102,7 @@ export default function AetherAssistant() {
       </motion.button>
 
       {/* PANEL */}
+      <div id="aether">
       <AnimatePresence>
         {open && (
           <motion.div
@@ -216,6 +217,7 @@ export default function AetherAssistant() {
           </motion.div>
         )}
       </AnimatePresence>
+      </div>
     </>
   )
 }

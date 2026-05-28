@@ -279,6 +279,7 @@ export default function AboutSection() {
                   src="/images/sidepose.jpg"
                   alt="Vishwajeet"
                   fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
                   className="object-cover object-center scale-105 hover:scale-110 transition duration-700"
                 />
                 <div

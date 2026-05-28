@@ -459,7 +459,7 @@ export default function HeroSection() {
 
   return (
     <section
-      id="hero"
+      id="home"
       className="relative min-h-screen w-full flex flex-col overflow-hidden"
       style={{ background: 'transparent' }}
     >

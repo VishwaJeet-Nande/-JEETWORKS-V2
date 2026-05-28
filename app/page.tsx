@@ -8,6 +8,7 @@
  * Loading screen gates the hero reveal with a cinematic transition.
  * ─────────────────────────────────────────────────────────────
  */
+import Navbar from '@/components/layout/Navbar'
 import ProjectModal from '@/components/ui/ProjectModal'
 import { useState, useCallback } from 'react'
 import dynamic from 'next/dynamic'
@@ -19,6 +20,7 @@ import ProjectsSection from '@/components/sections/Projects/ProjectsSection'
 import AboutSection from '@/components/sections/About/AboutSection'
 import AetherAssistant from '@/components/ai/AetherAssistant'
 import AetherOverlay from '@/components/ai/AetherOverlay'
+import ContactSection from '@/components/sections/Contact/ContactSection'
 // Three.js scene — lazy, no SSR
 const NeuralNetworkScene = dynamic(
   () => import('@/components/three/scenes/NeuralNetworkScene'),
@@ -52,10 +54,12 @@ export default function HomePage() {
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           >
+            <Navbar />
             <HeroSection />
             <ProjectsSection />
             <AboutSection />
             <AetherOverlay />
+            <ContactSection />
             {/* Future sections go here:
             <AboutSection />
             <WorkSection />

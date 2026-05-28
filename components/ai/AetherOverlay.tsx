@@ -18,6 +18,7 @@ export default function AetherOverlay() {
   const [streamingText, setStreamingText] = useState('')
   const [isListening, setIsListening] = useState(false)
   const [listeningMode, setListeningMode] = useState(false)
+  const [cooldown, setCooldown] = useState(false)
 
   const recognitionRef = useRef<any>(null)
   const silenceTimerRef = useRef<NodeJS.Timeout | null>(null)
@@ -77,9 +78,12 @@ if (preferred) {
   const handleAsk = async (customMessage?: string) => {
     const finalMessage = customMessage || message
 
+    if (cooldown || isProcessing) return
+
     if (!finalMessage.trim()) return
 
     setIsProcessing(true)
+    setCooldown(true)
 
     setMessages((prev) => [
       ...prev,
@@ -153,7 +157,7 @@ ${finalMessage}
       console.error(error)
 
       const fallback =
-        'AETHER encountered a neural processing error. Please try again.'
+        'AETHER systems are temporarily overloaded. Please reconnect shortly.'
 
       setMessages((prev) => [
         ...prev,
@@ -165,6 +169,10 @@ ${finalMessage}
 
     setIsProcessing(false)
     setMessage('')
+
+    setTimeout(() => {
+      setCooldown(false)
+    }, 6000)
   }
 
 const startListening = () => {
@@ -268,7 +276,15 @@ const startListening = () => {
 }
 
   useEffect(() => {
+    const handleOpenAether = () => {
+      setOpen(true)
+    }
+
+    window.addEventListener('open-aether', handleOpenAether)
+
     return () => {
+      window.removeEventListener('open-aether', handleOpenAether)
+
       if (typeof window !== 'undefined') {
         window.speechSynthesis.cancel()
 
@@ -289,6 +305,11 @@ const startListening = () => {
 
   return (
     <>
+      {/* AETHER SECTION ANCHOR */}
+      <section
+        id="aether"
+        className="relative w-full h-[1px] opacity-0 pointer-events-none"
+      />
       {/* FLOATING AETHER BUTTON */}
       <motion.button
         whileHover={{ scale: 1.08 }}
@@ -627,15 +648,19 @@ const startListening = () => {
                   </motion.button>
 
                   <motion.button
-                    whileHover={{ scale: 1.08 }}
-                    whileTap={{ scale: 0.96 }}
+                    whileHover={{ scale: cooldown ? 1 : 1.08 }}
+                    whileTap={{ scale: cooldown ? 1 : 0.96 }}
+                    disabled={cooldown || isProcessing}
                     onClick={() => handleAsk()}
                     className="w-16 h-16 rounded-full flex items-center justify-center"
                     style={{
-                      background:
-                        'linear-gradient(135deg,#7c3aed,#a855f7)',
-                      boxShadow:
-                        '0 0 40px rgba(168,85,247,0.45)',
+                      background: cooldown
+                        ? 'rgba(255,255,255,0.08)'
+                        : 'linear-gradient(135deg,#7c3aed,#a855f7)',
+                      boxShadow: cooldown
+                        ? 'none'
+                        : '0 0 40px rgba(168,85,247,0.45)',
+                      opacity: cooldown ? 0.5 : 1,
                     }}
                   >
                     <Sparkles className="w-6 h-6 text-white" />
