@@ -202,7 +202,7 @@ function Terminal({ visibleLines }: { visibleLines: number[] }) {
               initial={{ opacity: 0, x: -8 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.25 }}
-              style={{ color: line.color, fontWeight: line.bold ? 700 : 400 }}
+              style={{ color: line.color, fontWeight: 'bold' in line && line.bold ? 700 : 400 }}
             >
               <span style={{ color: 'rgba(168,85,247,0.35)', marginRight: 8 }}>›</span>
               {line.text}
