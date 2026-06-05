@@ -4,10 +4,22 @@ import Image from 'next/image'
 import { motion } from 'framer-motion'
 
 const STATS = [
-  { value: '12+', label: 'AI Systems Built' },
-  { value: '3+', label: 'Hackathons Won' },
-  { value: '50K+', label: 'Users Reached' },
-  { value: '2024', label: 'Founded Inovexia' },
+  {
+    value: "12+",
+    label: "Systems Built",
+  },
+  {
+    value: "2+",
+    label: "Years Building",
+  },
+  {
+    value: "5+",
+    label: "Domains Explored",
+  },
+  {
+    value: "2025",
+    label: "Founded Inovexia",
+  },
 ]
 
 const TECH = [
