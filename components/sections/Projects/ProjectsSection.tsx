@@ -23,6 +23,7 @@ const PROJECTS = [
     ],
     vision:
       'To modernize educational communication through scalable intelligent systems.',
+    github: 'https://github.com/VishwaJeet-Nande',
   },
 
   {
@@ -43,6 +44,7 @@ const PROJECTS = [
     ],
     vision:
       'To reduce emergency response delays using intelligent infrastructure.',
+    github: 'https://github.com/VishwaJeet-Nande-lifelink-ai',
   },
 
   {
@@ -63,6 +65,7 @@ const PROJECTS = [
     ],
     vision:
       'To build transparent and scalable memory architectures for next-generation AI.',
+    github: 'https://github.com/VishwaJeet-Nande-rigel-ai',
   },
 
   {
@@ -83,6 +86,7 @@ const PROJECTS = [
     ],
     vision:
       'To transform campuses into intelligent micro-cities.',
+    github: 'https://github.com/VishwaJeet-Nande-UrbanMind-X',
   },
 
   {
@@ -103,6 +107,7 @@ const PROJECTS = [
     ],
     vision:
       'To enable faster and smarter governance through AI systems.',
+    github: 'https://github.com/VishwaJeet-Nande-civicmind-ai',
   },
 ]
 
@@ -276,19 +281,35 @@ export default function ProjectsSection() {
                 </div>
 
                 {/* Button */}
-                <button
-                  onClick={() => setSelectedProject(project)}
-                  className="w-full py-4 rounded-2xl font-mono tracking-[0.3em] uppercase text-xs transition duration-300 hover:scale-[1.02]"
-                  style={{
-                    background:
-                      'linear-gradient(135deg, rgba(124,58,237,0.95), rgba(168,85,247,0.9))',
-                    border: '1px solid rgba(168,85,247,0.3)',
-                    color: '#ffffff',
-                    boxShadow: '0 0 40px rgba(168,85,247,0.25)',
-                  }}
-                >
-                  View Project
-                </button>
+                <div className="grid grid-cols-2 gap-3">
+                  <button
+                    onClick={() => setSelectedProject(project)}
+                    className="py-4 rounded-2xl font-mono tracking-[0.25em] uppercase text-xs transition duration-300 hover:scale-[1.02]"
+                    style={{
+                      background:
+                        'linear-gradient(135deg, rgba(124,58,237,0.95), rgba(168,85,247,0.9))',
+                      border: '1px solid rgba(168,85,247,0.3)',
+                      color: '#ffffff',
+                      boxShadow: '0 0 40px rgba(168,85,247,0.25)',
+                    }}
+                  >
+                    View Project
+                  </button>
+
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-center py-4 rounded-2xl font-mono tracking-[0.25em] uppercase text-xs transition duration-300 hover:scale-[1.02]"
+                    style={{
+                      background: 'rgba(255,255,255,0.05)',
+                      border: '1px solid rgba(255,255,255,0.12)',
+                      color: '#ffffff',
+                    }}
+                  >
+                    GitHub
+                  </a>
+                </div>
               </div>
             </motion.div>
           ))}

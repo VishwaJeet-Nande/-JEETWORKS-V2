@@ -33,15 +33,15 @@ const ROLES = [
 
 const BUTTONS = [
   { label: '▸ Explore Projects', variant: 'glass' as const },
-  { label: '◈ View Vision',      variant: 'glass' as const },
-  { label: '↓ Download Resume',  variant: 'glass' as const },
-  { label: '⬡ Launch AI Assistant', variant: 'ai' as const },
+  { label: '◈ View Vision', variant: 'glass' as const },
+  { label: '↓ View Resume', variant: 'glass' as const },
+  { label: '⬡ Certifications', variant: 'ai' as const },
 ] as const
 
 const STATS = [
-  { num: '12', suffix: '+', label: 'AI Systems Built' },
-  { num: '3',  suffix: '+', label: 'Years Building'   },
-  { num: '50', suffix: 'k+', label: 'Users Reached'   },
+  { num: '12', suffix: '+', label: 'Systems Built' },
+  { num: '2', suffix: '+', label: 'Years Building' },
+  { num: '5', suffix: '+', label: 'Domains Explored' },
 ] as const
 
 const NAV_LINKS = ['Work', 'Vision', 'About', 'Contact'] as const
@@ -572,9 +572,30 @@ export default function HeroSection() {
           {/* CTA buttons */}
           <motion.div variants={ITEM_VARIANTS}
             className="grid grid-cols-2 gap-2.5 max-w-[440px]">
-            {BUTTONS.map((btn, i) => (
-              <CTAButton key={i} label={btn.label} variant={btn.variant} />
-            ))}
+          {BUTTONS.map((btn, i) => (
+            <CTAButton
+              key={i}
+              label={btn.label}
+              variant={btn.variant}
+              onClick={() => {
+                if (btn.label.includes('Projects')) {
+                  document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })
+                }
+
+                if (btn.label.includes('Vision')) {
+                  document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })
+                }
+
+                if (btn.label.includes('Resume')) {
+                  window.open('/resume/Vishwajeet-Nande-Resume.pdf', '_blank')
+                }
+
+                if (btn.label.includes('Certifications')) {
+                   document.getElementById('certifications')?.scrollIntoView({ behavior: 'smooth' })
+                }
+             }}
+          />
+        ))}
           </motion.div>
 
           {/* Stats row */}
