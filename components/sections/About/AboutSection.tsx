@@ -204,13 +204,13 @@ export default function AboutSection() {
 
               {[
                 {
-                  year: '2024',
+                  year: '2025',
                   title: 'Founded Inovexia Technologies',
                   desc:
                     'Started building futuristic AI ecosystems focused on intelligent digital transformation.',
                 },
                 {
-                  year: '2025',
+                  year: '2026',
                   title: 'Built AI System Architectures',
                   desc:
                     'Designed platforms across governance, emergency response, AI memory systems, and education.',
