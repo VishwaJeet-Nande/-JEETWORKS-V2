@@ -17,21 +17,21 @@ const STATS = [
     label: "Domains Explored",
   },
   {
-    value: "2025",
-    label: "Founded Inovexia",
+    value: "DOI",
+    label: "Research Publication",
   },
 ]
 
 const TECH = [
+  'Python',
+  'FastAPI',
+  'AI Agents',
+  'RAG',
+  'PostgreSQL',
+  'Docker',
   'React',
   'Next.js',
-  'AI/ML',
-  'Python',
-  'Node.js',
-  'MongoDB',
-  'Firebase',
-  'Docker',
-  'Kubernetes',
+  'Git',
   'Cloud',
 ]
 
@@ -97,7 +97,7 @@ export default function AboutSection() {
           viewport={{ once: true }}
         >
           <p className="font-mono text-purple-400 tracking-[0.3em] uppercase text-xs mb-6">
-            Founder Intelligence
+            AI Engineering Profile
           </p>
 
           <h2
@@ -119,21 +119,15 @@ export default function AboutSection() {
           <div className="space-y-6 text-white/72 text-lg leading-relaxed">
 
             <p>
-              I’m Vishwajeet Nande — founder of Inovexia Technologies,
-              AI systems architect, and technology entrepreneur focused on
-              building intelligent platforms that solve real-world problems.
+              I’m Vishwajeet Nande — an AI Engineer, AI Product Engineer, and AI Systems Architect focused on building intelligent systems that solve real-world problems through applied artificial intelligence and software engineering.
             </p>
 
             <p>
-              My work combines artificial intelligence, scalable software
-              systems, human-centered design, and futuristic digital
-              experiences to shape the next generation of technology.
+              My work combines AI engineering, agentic workflows, retrieval-augmented generation (RAG), scalable backend systems, and product-focused development to build production-grade intelligent applications.
             </p>
 
             <p>
-              From governance intelligence systems to AI memory engines and
-              emergency response platforms, I build products designed to
-              create measurable impact at scale.
+              From academic communication platforms and emergency response systems to intelligent city infrastructure and AI memory architectures, I build systems designed for real-world deployment and measurable impact.
             </p>
           </div>
 
@@ -175,12 +169,11 @@ export default function AboutSection() {
 
             <div className="relative z-10">
               <p className="text-cyan-300 text-[10px] font-mono tracking-[0.35em] uppercase mb-5">
-                Founder Philosophy
+                Engineering Philosophy
               </p>
 
               <p className="text-white/80 text-xl leading-relaxed italic">
-                “Technology should not just function — it should feel intelligent,
-                immersive, and transformative.”
+                “Great AI products are built where research, engineering, and user experience meet.”
               </p>
             </div>
           </div>
@@ -190,13 +183,13 @@ export default function AboutSection() {
 
             <div className="mb-8">
               <p className="text-cyan-300 text-[10px] font-mono tracking-[0.35em] uppercase mb-4">
-                Founder Journey
+                Engineering Journey
               </p>
 
               <h3 className="text-3xl md:text-4xl font-black text-white tracking-tight">
-                Building The Future
+                Building Intelligent Systems
                 <br />
-                One System At A Time
+                One Product At A Time
               </h3>
             </div>
 
@@ -205,21 +198,21 @@ export default function AboutSection() {
               {[
                 {
                   year: '2025',
-                  title: 'Founded Inovexia Technologies',
+                  title: 'Built First AI Systems',
                   desc:
-                    'Started building futuristic AI ecosystems focused on intelligent digital transformation.',
+                    'Started developing intelligent applications and software products using Python, AI, and modern web technologies.',
                 },
                 {
                   year: '2026',
-                  title: 'Built AI System Architectures',
+                  title: 'AI Product Engineering',
                   desc:
-                    'Designed platforms across governance, emergency response, AI memory systems, and education.',
+                    'Built ACS, UrbanMindX, LifeLink, and other intelligent systems focused on solving real-world problems.',
                 },
                 {
                   year: 'NEXT',
-                  title: 'Scaling Intelligent Infrastructure',
+                  title: 'Production AI Systems',
                   desc:
-                    'Focused on creating cinematic AI experiences and scalable intelligent products for the future.',
+                    'Focused on AI Agents, RAG platforms, intelligent infrastructure, and scalable AI products.',
                 },
               ].map((item, index) => (
                 <motion.div
@@ -309,7 +302,7 @@ export default function AboutSection() {
                 </h3>
 
                 <p className="text-purple-300 font-mono text-sm tracking-[0.2em] mt-2">
-                  FOUNDER • INTELLIGENCE ARCHITECT
+                  AI ENGINEER • AI PRODUCT ENGINEER
                 </p>
               </div>
             </div>
@@ -342,10 +335,10 @@ export default function AboutSection() {
               <div className="grid grid-cols-2 gap-4">
 
                 {[
-                  'Artificial Intelligence',
-                  'Immersive Interfaces',
+                  'AI Agents',
+                  'RAG Systems',
                   'Scalable Architectures',
-                  'Future Infrastructure',
+                  'Production AI',
                 ].map((item, index) => (
                   <div
                     key={index}

@@ -21,6 +21,8 @@ import AboutSection from '@/components/sections/About/AboutSection'
 import AetherAssistant from '@/components/ai/AetherAssistant'
 import AetherOverlay from '@/components/ai/AetherOverlay'
 import ContactSection from '@/components/sections/Contact/ContactSection'
+import ResearchSection from '@/components/sections/Research/ResearchSection'
+
 // Three.js scene — lazy, no SSR
 const NeuralNetworkScene = dynamic(
   () => import('@/components/three/scenes/NeuralNetworkScene'),
@@ -58,6 +60,7 @@ export default function HomePage() {
             <HeroSection />
             <ProjectsSection />
             <AboutSection />
+            <ResearchSection />
             <AetherOverlay />
             <ContactSection />
             {/* Future sections go here:

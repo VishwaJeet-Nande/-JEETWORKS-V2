@@ -24,10 +24,10 @@ import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion'
 
 // ── Content ───────────────────────────────────────────────────
 const ROLES = [
-  'Founder @ INovexia Technologies',
+  'AI Engineer',
+  'AI Product Engineer',
   'AI Systems Architect',
-  'Young Tech Entrepreneur',
-  'Building AI For The Future',
+  'RAG & Agentic AI Builder',
   'Deep Learning Engineer',
 ] as const
 
@@ -35,7 +35,7 @@ const BUTTONS = [
   { label: '▸ Explore Projects', variant: 'glass' as const },
   { label: '◈ View Vision', variant: 'glass' as const },
   { label: '↓ View Resume', variant: 'glass' as const },
-  { label: '⬡ Certifications', variant: 'ai' as const },
+{ label: '⬡ Research Papers', variant: 'ai' as const },
 ] as const
 
 const STATS = [
@@ -44,7 +44,7 @@ const STATS = [
   { num: '5', suffix: '+', label: 'Domains Explored' },
 ] as const
 
-const NAV_LINKS = ['Work', 'Vision', 'About', 'Contact'] as const
+const NAV_LINKS = ['Projects', 'About', 'Research', 'Contact'] as const
 
 // ── Animation variants ────────────────────────────────────────
 const CONTAINER_VARIANTS = {
@@ -452,7 +452,7 @@ function HeroNav() {
           color: 'rgba(168,85,247,0.9)',
         }}
       >
-        Launch AI ▸
+        View Research ▸
       </motion.button>
     </motion.nav>
   )
@@ -521,7 +521,7 @@ export default function HeroSection() {
           <motion.div variants={ITEM_VARIANTS}
             className="flex items-center gap-3 font-mono text-[10px] tracking-[0.4em] text-cyan-400/70 uppercase">
             <div className="h-px w-8 bg-cyan-400/50" />
-            AI Founder · 2024
+            AI Engineer · AI Product Engineer
             <div className="h-px w-8 bg-cyan-400/50" />
           </motion.div>
 
@@ -564,38 +564,55 @@ export default function HeroSection() {
           {/* Tagline */}
           <motion.p variants={ITEM_VARIANTS}
             style={{ fontSize: 'clamp(14px, 1.8vw, 17px)', color: 'rgba(255,255,255,0.48)', lineHeight: 1.7, maxWidth: 480 }}>
-            Building <span style={{ color: 'rgba(192,132,252,0.9)' }}>intelligent AI systems</span> that
-            redefine the boundaries of what technology can do.
-            Founder. Engineer. Visionary.
+            Building <span style={{ color: 'rgba(192,132,252,0.9)' }}>production-grade AI systems</span>,
+            AI agents, RAG platforms, and intelligent software products.
+            Passionate about transforming AI research into scalable real-world applications.
           </motion.p>
 
           {/* CTA buttons */}
           <motion.div variants={ITEM_VARIANTS}
-            className="grid grid-cols-2 gap-2.5 max-w-[440px]">
-          {BUTTONS.map((btn, i) => (
-            <CTAButton
-              key={i}
-              label={btn.label}
-              variant={btn.variant}
-              onClick={() => {
-                if (btn.label.includes('Projects')) {
-                  document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })
-                }
+            className="font-mono text-[11px] tracking-[0.18em] uppercase"
+            style={{ color: 'rgba(34,211,238,0.75)' }}
+          >
+            Python • FastAPI • AI Agents • RAG • PostgreSQL • Docker • React • Next.js
+          </motion.div>
+          <motion.div
+            variants={ITEM_VARIANTS}
+            className="grid grid-cols-2 gap-2.5 max-w-[440px]"
+          >
+            {BUTTONS.map((btn, i) => (
+              <CTAButton
+                key={i}
+                label={btn.label}
+                variant={btn.variant}
+                onClick={() => {
+                  if (btn.label.includes('Projects')) {
+                    document.getElementById('projects')?.scrollIntoView({
+                      behavior: 'smooth',
+                    })
+                  }
 
-                if (btn.label.includes('Vision')) {
-                  document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })
-                }
+                  if (btn.label.includes('Vision')) {
+                    document.getElementById('about')?.scrollIntoView({
+                      behavior: 'smooth',
+                    })
+                  }
 
-                if (btn.label.includes('Resume')) {
-                  window.open('/resume/Vishwajeet-Nande-Resume.pdf', '_blank')
-                }
+                  if (btn.label.includes('Resume')) {
+                    window.open(
+                      '/resume/Vishwajeet-Nande-Resume.pdf',
+                      '_blank'
+                    )
+                  }
 
-                if (btn.label.includes('Certifications')) {
-                   document.getElementById('certifications')?.scrollIntoView({ behavior: 'smooth' })
-                }
-             }}
-          />
-        ))}
+                  if (btn.label.includes('Research')) {
+                    document.getElementById('research')?.scrollIntoView({
+                      behavior: 'smooth',
+                    })
+                  }
+                }}
+              />
+            ))}
           </motion.div>
 
           {/* Stats row */}

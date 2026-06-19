@@ -17,6 +17,12 @@ const NAV_ITEMS = [
     href: '#projects',
   },
   {
+
+    label: 'RESEARCH',
+    href: '#research',
+
+  },
+  {
     label: 'AETHER',
     href: '#aether',
   },
