@@ -9,23 +9,24 @@ const NAV_ITEMS = [
     href: '#home',
   },
   {
-    label: 'ABOUT',
-    href: '#about',
-  },
-  {
     label: 'PROJECTS',
     href: '#projects',
   },
   {
+    label: 'ABOUT',
+    href: '#about',
+  },
 
+  {
     label: 'RESEARCH',
     href: '#research',
-
   },
+
   {
     label: 'AETHER',
     href: '#aether',
   },
+  
   {
     label: 'CONTACT',
     href: '#contact',
