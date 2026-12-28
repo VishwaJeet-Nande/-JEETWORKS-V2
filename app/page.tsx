@@ -50,8 +50,9 @@ export default function HomePage() {
         </a>
         <nav className={menuOpen ? "nav-links nav-open" : "nav-links"} aria-label="Main navigation">
           <a href="#work" onClick={closeMenu}>WORK <span>01</span></a>
+          <a href="#credentials" onClick={closeMenu}>CREDENTIALS <span>02</span></a>
+         <a href="#engineering" onClick={closeMenu}>ENGINEERING <span>03</span></a>
           <a href="#about" onClick={closeMenu}>ABOUT <span>02</span></a>
-          <a href="#engineering" onClick={closeMenu}>ENGINEERING <span>03</span></a>
           <a href="#contact" onClick={closeMenu}>CONTACT <span>04</span></a>
         </nav>
         <a className="header-availability" href="mailto:founder@curionai.in"><i /> OPEN TO OPPORTUNITIES</a>
