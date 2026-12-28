@@ -1,97 +1,48 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
-  metadataBase: new URL('https://your-domain.vercel.app'),
-
-  title: 'Vishwajeet Nande | AI Founder & Systems Architect',
-
+  metadataBase: new URL("https://jeetworks.site"),
+  title: "Vishwajeet Nande — AI Engineer, Founder & Product Architect",
   description:
-    'Futuristic AI portfolio showcasing intelligent systems, immersive interfaces, AI ecosystems, and next-generation digital experiences built by Vishwajeet Nande.',
-
+    "The digital workspace of Vishwajeet Nande: AI engineering, intelligent products, applied research and founder-led product building.",
+  applicationName: "JEETWORKS",
   keywords: [
-    'Vishwajeet Nande',
-    'AI Engineer',
-    'AI Founder',
-    'Systems Architect',
-    'Artificial Intelligence',
-    'Futuristic Portfolio',
-    'Next.js Portfolio',
-    'AETHER AI',
-    'Inovexia Technologies',
-    'Machine Learning',
-    'Full Stack Developer',
+    "Vishwajeet Nande", "AI Engineer", "Applied AI", "LLM Engineer",
+    "Founder", "Product Architect", "Curion AI", "Field Sales AI",
+    "Inovexia", "AI Systems", "RAG", "AI Agents"
   ],
-
-  authors: [
-    {
-      name: 'Vishwajeet Nande',
-    },
-  ],
-
-  creator: 'Vishwajeet Nande',
-  publisher: 'Inovexia Technologies',
-
+  authors: [{ name: "Vishwajeet Nande" }],
+  creator: "Vishwajeet Nande",
+  publisher: "JEETWORKS",
   openGraph: {
-    title: 'Vishwajeet Nande | AI Founder & Systems Architect',
-
-    description:
-      'Exploring intelligent systems, immersive interfaces, and futuristic AI-powered experiences.',
-
-    url: 'https://your-domain.vercel.app',
-
-    siteName: 'Vishwajeet Nande Portfolio',
-
-    images: [
-      {
-        url: '/images/sidepose.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'Vishwajeet Nande Portfolio',
-      },
-    ],
-
-    locale: 'en_US',
-    type: 'website',
+    type: "website",
+    url: "https://jeetworks.site",
+    siteName: "JEETWORKS",
+    title: "Vishwajeet Nande — AI Engineer & Founder",
+    description: "Building intelligent products and applied AI systems.",
+    images: [{ url: "/images/portrait.jpg", width: 900, height: 1600, alt: "Vishwajeet Nande" }]
   },
-
   twitter: {
-    card: 'summary_large_image',
-    title: 'Vishwajeet Nande | AI Founder & Systems Architect',
-
-    description:
-      'Futuristic AI portfolio showcasing intelligent systems and immersive digital experiences.',
-
-    images: ['/images/sidepose.jpg'],
+    card: "summary_large_image",
+    title: "Vishwajeet Nande — AI Engineer & Founder",
+    description: "Building intelligent products and applied AI systems.",
+    images: ["/images/portrait.jpg"]
   },
-
-  icons: {
-    icon: '/favicon.ico',
-  },
+  icons: { icon: "/favicon.ico" },
+  robots: { index: true, follow: true }
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#08070d"
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en">
+      <body>{children}</body>
     </html>
   );
 }

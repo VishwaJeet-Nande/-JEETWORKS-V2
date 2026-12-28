@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local integration backups
+*.before-*
+apply-about.mjs
+apply-engineering.mjs
+apply-signal.mjs
+README-INSTALL.txt

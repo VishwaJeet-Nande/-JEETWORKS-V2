@@ -68,26 +68,42 @@ const PROJECTS = [
     github: 'https://github.com/VishwaJeet-Nande-rigel-ai',
   },
 
-  {
-    title: 'UrbanMind X',
-    short: 'UX',
-    desc: 'AI-powered digital twin platform for intelligent campuses.',
-    tech: ['Simulation', 'AI', 'Analytics'],
-    image: '/images/projects/urbanmind.jpg',
-    tags: ['Smart Cities', 'AI', 'Simulation'],
-    description:
-      'UrbanMind X simulates infrastructure behavior, energy systems, and traffic patterns using predictive AI-driven digital twins.',
-    features: [
-      'Traffic flow simulation',
-      'Energy optimization',
-      'Infrastructure prediction',
-      'Decision intelligence',
-      'Digital twin architecture',
-    ],
-    vision:
-      'To transform campuses into intelligent micro-cities.',
-    github: 'https://github.com/VishwaJeet-Nande-UrbanMind-X',
-  },
+{
+  title: 'UrbanMind X',
+  short: 'UX',
+  desc: 'Production-ready AI-powered digital twin platform for intelligent campuses and smart city infrastructure.',
+  tech: [
+    'Next.js',
+    'FastAPI',
+    'PostgreSQL',
+    'OpenAI',
+    'Leaflet',
+    'TypeScript',
+  ],
+  image: '/images/projects/urbanmind.jpg',
+  tags: ['Smart Cities', 'AI', 'Production'],
+  description:
+    'UrbanMind X is a production-ready AI platform that combines digital twins, real-time mapping, intelligent analytics, and AI-powered insights to help campuses and smart cities monitor infrastructure, visualize assets, and make data-driven decisions. The platform is fully deployed with a custom domain and modern cloud infrastructure.',
+  features: [
+    'Live Digital Twin Dashboard',
+    'Interactive OpenStreetMap Integration',
+    'AI-powered Infrastructure Insights',
+    'Real-time Analytics',
+    'Secure JWT Authentication',
+    'Cloud Deployment on Vercel & Render',
+  ],
+  vision:
+    'To build an AI Operating System for intelligent campuses and future smart cities.',
+  github: 'https://github.com/VishwaJeet-Nande-UrbanMind-X',
+  live: 'https://urbanmindx.inovexia.in',
+  status: 'Production',
+  metrics: [
+    ['STATUS', 'PRODUCTION'],
+    ['DEPLOYMENT', 'LIVE'],
+    ['PLATFORM', 'WEB'],
+    ['AI', 'ACTIVE'],
+  ],
+},
 
   {
     title: 'CivicMind AI',
