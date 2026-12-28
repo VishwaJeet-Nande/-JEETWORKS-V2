@@ -7,7 +7,7 @@ export const CHANNELS = [
 ] as const;
 
 /** The address already published on the site. */
-export const EMAIL = "hello@jeetworks.site";
+export const EMAIL = "founder@curionai.in";
 
 export type Fields = { name: string; email: string; subject: string; message: string };
 export const LIMITS = { name: 80, email: 160, subject: 140, message: 4000 };

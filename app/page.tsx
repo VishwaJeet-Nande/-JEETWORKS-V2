@@ -54,7 +54,7 @@ export default function HomePage() {
           <a href="#engineering" onClick={closeMenu}>ENGINEERING <span>03</span></a>
           <a href="#contact" onClick={closeMenu}>CONTACT <span>04</span></a>
         </nav>
-        <a className="header-availability" href="mailto:hello@jeetworks.site"><i /> OPEN TO OPPORTUNITIES</a>
+        <a className="header-availability" href="mailto:founder@curionai.in"><i /> OPEN TO OPPORTUNITIES</a>
         <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close menu" : "Open menu"}>
           {menuOpen ? <X size={21} /> : <Menu size={21} />}
         </button>
